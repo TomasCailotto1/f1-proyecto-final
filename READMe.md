@@ -14,3 +14,28 @@ Este proyecto multipágina presenta un recorrido por la historia de la Fórmula 
 - 📂 **Código organizado** y comentado para fácil mantenimiento.
 
 ---
+
+---
+
+## 🛠️ Tecnologías utilizadas
+- **HTML5**  
+- **CSS3 / SCSS**  
+- **JavaScript**  
+- **Git & GitHub Pages**
+
+---
+
+## 🌐 Demo en línea
+El proyecto está publicado en GitHub Pages:  
+👉 [Ver sitio](https://TomasCailotto1.github.io/f1-proyecto-final/)
+
+---
+
+## 📸 Capturas de pantalla
+*(Podés agregar imágenes del sitio aquí para mostrar el diseño.)*
+
+---
+
+## 👨‍💻 Autor
+**Tomas Cailotto**  
+Proyecto académico – 2026
