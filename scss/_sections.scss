@@ -1,0 +1,9 @@
+.timeline {
+  display: grid; gap: $space-3;
+  @include mq(md) { grid-template-columns: repeat(2, 1fr); }
+  @include mq(lg) { grid-template-columns: repeat(4, 1fr); }
+}
+.timeline__item {
+  background: #0f0f0f; border: 1px solid $color-border; border-radius: $radius; padding: $space-2; box-shadow: $shadow;
+  h3 { color: $color-primary; margin-bottom: $space-1; }
+}

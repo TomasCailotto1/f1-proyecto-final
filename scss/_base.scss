@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: $font-base;
+  background: $color-bg;
+  color: $color-text;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; border-radius: $radius; }
+a { color: $color-text; text-decoration: none; }
+.container { @include container; }
+
+.section {
+  padding: clamp(3rem, 6vw, 6rem) 0;
+  background: $color-bg;
+  &--dark { background: $color-bg-dark; }
+}
+.section__title {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  color: $color-primary;
+  margin-bottom: $space-3;
+}
+
+// Animaciones
+.fade-in { opacity: 0; transform: translateY(10px); transition: 600ms ease; }
+.fade-in.in { opacity: 1; transform: translateY(0); }

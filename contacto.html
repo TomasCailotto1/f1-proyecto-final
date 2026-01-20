@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto — Fórmula 1</title>
+  <meta name="description" content="Formulario de contacto para consultas sobre el proyecto de Fórmula 1."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="nav__logo" href="index.html">F1 Historia</a>
+      <ul class="nav__list">
+        <li><a href="historia.html">Historia</a></li>
+        <li><a href="pilotos.html">Pilotos</a></li>
+        <li><a href="tecnologia.html">Tecnología</a></li>
+        <li><a href="futuro.html">Lo que está por venir</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title">Contacto</h1>
+        <p>¿Tenés dudas o comentarios sobre el proyecto? Completá el formulario y te responderemos.</p>
+
+        <form class="form" action="#" method="post" novalidate>
+          <div class="form__group">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required aria-required="true"/>
+          </div>
+
+          <div class="form__group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="tu@email.com" required aria-required="true"/>
+          </div>
+
+          <div class="form__group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required aria-required="true"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__content">
+      <p>Contacto — Proyecto Final Fórmula 1</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
