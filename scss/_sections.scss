@@ -1,9 +1,116 @@
+// =========================
+// Sections: estilos específicos por secciones (timeline, features, grids, secciones oscuras)
+// =========================
+
+/* Timeline usado en la página Historia */
 .timeline {
-  display: grid; gap: $space-3;
+  display: grid;
+  gap: $space-3;
   @include mq(md) { grid-template-columns: repeat(2, 1fr); }
   @include mq(lg) { grid-template-columns: repeat(4, 1fr); }
 }
+
 .timeline__item {
-  background: #0f0f0f; border: 1px solid $color-border; border-radius: $radius; padding: $space-2; box-shadow: $shadow;
-  h3 { color: $color-primary; margin-bottom: $space-1; }
+  background: #0f0f0f;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  padding: $space-2;
+  box-shadow: $shadow;
+
+  h2, h3 {
+    margin: 0 0 $space-1 0;
+    color: $color-primary;
+    line-height: 1.1;
+  }
+
+  p { color: $color-muted; margin: 0; }
 }
+
+/* Features: bloques con imagen + texto (usado en tecnología, futuro, etc.) */
+.features {
+  display: grid;
+  gap: $space-3;
+  grid-template-columns: 1fr;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feature {
+    background: transparent;
+    padding: 0;
+    .feature__title { color: $color-primary; }
+    p { color: $color-muted; }
+  }
+}
+
+/* Grid de cards (usada en pilotos y home) */
+.grid--cards {
+  display: grid;
+  gap: $space-3;
+  grid-template-columns: 1fr;
+
+  @include mq(md) { grid-template-columns: repeat(2, 1fr); }
+  @include mq(lg) { grid-template-columns: repeat(3, 1fr); }
+
+  /* Ajustes para que las cards mantengan buena legibilidad */
+  .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    &__img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
+    &__body { padding: $space-2; flex: 1 1 auto; }
+  }
+}
+
+/* Sección oscura con texto claro */
+.section--dark {
+  background: $color-bg-dark;
+  color: $color-text;
+
+  .section__title { color: $color-primary; }
+}
+
+/* Título de sección grande */
+.section__title--large {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  margin-bottom: $space-4;
+}
+
+/* Utility: tarjeta con overlay para texto sobre imagen (si aplica) */
+.card--overlay {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.6));
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card__img { display: block; width: 100%; height: auto; }
+  .card__body { position: relative; z-index: 1; }
+}
+
+/* Clase para asegurar contraste fuerte en cards concretas (ej. página Pilotos) */
+.card--contrast {
+  background: #0b0b0b;
+  border-color: rgba(255,255,255,0.08);
+
+  .card__body { color: #efefef; p { color: #d9d9d9; } }
+}
+
+/* Small responsive tweaks */
+@include mq(sm) {
+  .timeline__item { padding: $space-2; }
+}
+
+@include mq(md) {
+  .section { padding: clamp(3rem, 6vw, 6rem) 0; }
+}
+
+/* Fin de _sections.scss */

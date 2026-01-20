@@ -1,8 +1,8 @@
-// Media queries
-$bp-sm: 576px;
-$bp-md: 768px;
-$bp-lg: 992px;
+// =========================
+// Mixins reutilizables
+// =========================
 
+// Media queries helper
 @mixin mq($size) {
   @if $size == sm { @media (min-width: $bp-sm) { @content; } }
   @else if $size == md { @media (min-width: $bp-md) { @content; } }
@@ -15,8 +15,9 @@ $bp-lg: 992px;
   margin-inline: auto;
 }
 
-// Focus visible
+// Focus visible / accessible focus ring
 @mixin focus-ring {
-  outline: 2px solid $color-primary;
+  outline: 3px solid rgba(225,16,0,0.18);
   outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(225,16,0,0.12);
 }

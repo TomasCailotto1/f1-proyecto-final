@@ -1,0 +1,53 @@
+// =========================
+// Accessibility & small utilities
+// =========================
+
+/* Skip-link (mejor manejar desde aquí; mantiene la visibilidad en foco) */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  z-index: 10000;
+  background: #fff;
+  color: #000;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  transition: transform .15s ease, opacity .15s ease;
+  &:focus {
+    left: 1rem;
+    top: 1rem;
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Marca visual del enlace de navegación actual */
+.nav__list a[aria-current="page"],
+.nav__logo[aria-current="page"] {
+  color: $color-primary;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Reglas de enfoque accesible para elementos interactivos */
+a:focus, button:focus, input:focus, textarea:focus {
+  &:focus-visible { @include focus-ring; }
+}
+
+/* Mejora de contraste para zonas que lo requieran (ej. tarjetas de pilotos) */
+.contrast-strong {
+  background: #0b0b0b !important;
+  color: #efefef !important;
+  border-color: rgba(255,255,255,0.08) !important;
+}
+
+/* Utilities para ocultar contenido visualmente pero mantenerlo accesible para lectores */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
